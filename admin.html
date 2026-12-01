@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Idioma de la página (ayuda a los lectores de pantalla) -->
+<head>
+    <meta charset="UTF-8"> <!-- Permite acentos y ñ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Diseño responsivo en celulares -->
+    <title>Administración | Dulce Encanto</title>
+    <!-- Bootstrap: estilos ya hechos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css"> <!-- Estilos propios -->
+</head>
+<body class="bg-light">
+    <!-- Barra superior con el nombre del usuario y botón de salir -->
+    <!-- Barra superior del administrador -->
+    <nav class="navbar navbar-dark morado">
+        <div class="container">
+            <span class="navbar-brand fw-bold">Panel de administración</span>
+            <div class="d-flex align-items-center">
+                <span id="infoUsuario" class="text-white me-3 fw-bold"></span>
+                <button onclick="cerrarSesion()" class="btn btn-sm btn-light fw-bold">Cerrar sesión</button>
+            </div>
+        </div>
+    </nav>
+    <main class="container my-4">
+        <!-- FUNCIÓN 1: CRUD de productos -->
+        <h2 class="h4">Registrar y editar productos</h2>
+        <!-- Desde este formulario agrego un postre o cambio sus datos -->
+        <form id="formProducto" class="row g-2">
+            <input type="hidden" id="idProducto"> <!-- Vacío = nuevo; con valor = editando -->
+            <div class="col-md-4"><input id="nombre" class="form-control" placeholder="Nombre del postre" aria-label="Nombre del postre" required></div>
+            <div class="col-md-2"><input id="precio" type="number" min="1" step="0.5" class="form-control" placeholder="Precio en pesos mexicanos" aria-label="Precio en pesos mexicanos" required></div>
+            <div class="col-md-4"><input id="imagen" type="url" class="form-control" placeholder="Enlace de la imagen (opcional)" aria-label="URL de imagen"></div>
+            <div class="col-md-2"><button class="btn btn-success w-100">Guardar producto</button></div>
+        </form>
+        <!-- Este buscador sirve para encontrar un postre en la tabla -->
+        <input id="buscar" type="search" class="form-control mt-3" placeholder="Buscar en el catálogo..." aria-label="Buscar en el catálogo">
+        <button id="btnApi" class="btn btn-outline-secondary btn-sm mt-2">Cargar catálogo de postres</button>
+        <h2 class="h4 mt-4">Catálogo de postres</h2>
+        <!-- En esta tabla se muestran los postres guardados y sus botones -->
+        <div class="table-responsive"> <!-- La tabla se desliza en pantallas chicas -->
+            <table class="table table-striped align-middle bg-white">
+                <thead><tr><th scope="col">Fotografía</th><th scope="col">Nombre del postre</th><th scope="col">Precio (MXN)</th><th scope="col">Acciones</th></tr></thead>
+                <tbody id="tablaProductos"></tbody> <!-- Se llena con JavaScript -->
+            </table>
+        </div>
+
+        <!-- FUNCIÓN 2: gestión de usuarios -->
+        <h2 class="h4 mt-4">Registrar una cuenta</h2>
+        <!-- Formulario para crear cuentas de cliente o administrador -->
+        <form id="formUsuario" class="row g-2">
+            <div class="col-md-4"><input id="nuevoUser" class="form-control" placeholder="Nombre de usuario" aria-label="Nombre de usuario" required></div>
+            <div class="col-md-3"><input id="nuevoPass" type="password" minlength="3" class="form-control" placeholder="Contraseña" aria-label="Contraseña" required></div>
+            <div class="col-md-3"><select id="nuevoRol" class="form-select" aria-label="Rol"><option value="usuario">Cliente</option><option value="administrador">Administrador</option></select></div>
+            <div class="col-md-2"><button class="btn btn-success w-100">Crear cuenta</button></div>
+        </form>
+        <!-- Aquí se ven las cuentas y se pueden eliminar -->
+        <h2 class="h4 mt-4">Cuentas registradas</h2>
+        <div class="table-responsive"> <!-- La tabla se desliza en pantallas chicas -->
+            <table class="table table-striped align-middle bg-white">
+                <thead><tr><th scope="col">Nombre de usuario</th><th scope="col">Tipo de cuenta</th><th scope="col">Acciones</th></tr></thead>
+                <tbody id="tablaUsuarios"></tbody> <!-- Se llena con JavaScript -->
+            </table>
+        </div>
+
+        <!-- FUNCIÓN 3: consulta de ventas -->
+        <!-- Esta tabla muestra las compras que se han realizado -->
+        <h2 class="h4 mt-4">Registro de ventas</h2>
+        <div class="table-responsive"> <!-- La tabla se desliza en pantallas chicas -->
+            <table class="table table-striped align-middle bg-white">
+                <thead><tr><th scope="col">Número de compra</th><th scope="col">Cliente</th><th scope="col">Fecha</th><th scope="col">Total (MXN)</th></tr></thead>
+                <tbody id="tablaVentas"></tbody> <!-- Se llena con JavaScript -->
+            </table>
+        </div>
+
+    </main>
+    <!-- Primero van las funciones compartidas y después las del administrador -->
+    <script src="js/app.js"></script> <!-- Funciones compartidas (siempre va primero) -->
+    <script src="js/admin.js"></script>
+</body>
+</html>

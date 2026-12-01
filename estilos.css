@@ -1,0 +1,72 @@
+/* Colores que estoy usando en toda la página. Si quiero cambiar el tema, empiezo aquí. */
+:root {
+    --rosa: #d99ab2;
+    --rosa-oscuro: #b86f8d;
+    --rosa-claro: #f8e8ee;
+    --nude: #f3e8df;
+    --blanco: #fffdfc;
+    --texto: #59464d;
+}
+/* Fondo general y color de las letras */
+body {
+    background: #fbf5f2 !important;
+    color: var(--texto);
+}
+/* Este nombre se quedó así por las clases que ya tenía Bootstrap en el proyecto. */
+.morado {
+    background-color: var(--rosa) !important;
+}
+/* Degradado de la barra de arriba */
+.navbar.morado {
+    background: linear-gradient(100deg, #c987a2, #e2b8c6) !important;
+}
+/* Fondo y bordes de tarjetas, tablas y listas */
+.card, .table, .list-group-item {
+    background-color: var(--blanco);
+    border-color: #f0dce4;
+}
+.card {
+    border-radius: 16px;
+    overflow: hidden;
+}
+.card-header {
+    background-color: var(--rosa) !important;
+}
+/* Tamaño de las fotos del catálogo */
+.foto { height: 150px; object-fit: cover; }
+/* Fotos pequeñas que aparecen en la tabla del administrador */
+.mini { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; }
+/* Colores de los botones principales */
+.btn.morado, .btn-success {
+    background-color: var(--rosa-oscuro) !important;
+    border-color: var(--rosa-oscuro) !important;
+    color: white !important;
+}
+.btn-outline-secondary, .btn-outline-dark {
+    color: var(--rosa-oscuro);
+    border-color: var(--rosa);
+}
+.btn-outline-secondary:hover, .btn-outline-dark:hover {
+    background-color: var(--rosa-claro);
+    color: var(--texto);
+}
+.btn-danger { background-color: #c9828e; border-color: #c9828e; }
+.btn-warning { background-color: #ead0b9; border-color: #ead0b9; color: #59464d; }
+/* Apariencia de las cajas donde escribo o selecciono datos */
+.form-control, .form-select {
+    border-color: #e8cbd6;
+    border-radius: 10px;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 .2rem rgba(217,154,178,.2);
+}
+.table thead th { background: #f7e8ed; color: #684c58; }
+/* Borde que se ve cuando uso el teclado para moverme por la página */
+:focus-visible { outline: 3px solid #b86f8d; outline-offset: 2px; }
+/* Al imprimir, dejo visible solamente el ticket de compra */
+@media print {
+    body * { visibility: hidden; }
+    #ticket, #ticket * { visibility: visible; }
+    #ticket { position: absolute; top: 0; left: 0; width: 100%; }
+}

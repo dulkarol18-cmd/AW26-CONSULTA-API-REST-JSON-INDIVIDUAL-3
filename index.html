@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Idioma de la página (ayuda a los lectores de pantalla) -->
+<head>
+    <meta charset="UTF-8"> <!-- Permite acentos y ñ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Diseño responsivo en celulares -->
+    <title>Acceso | Dulce Encanto</title>
+    <!-- Bootstrap: estilos ya hechos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css"> <!-- Estilos propios -->
+</head>
+<body class="bg-light d-flex align-items-center min-vh-100">
+    <!-- main: contenido principal; row y col centran la tarjeta -->
+    <main class="container">
+        <div class="row justify-content-center">
+            <div class="col-sm-8 col-md-5 col-lg-4">
+                <div class="card shadow border-0">
+                    <div class="card-header morado text-white text-center py-3">
+                        <h1 class="h4 mb-0">Dulce Encanto · Bienvenida</h1>
+                    </div>
+                    <!-- Aquí está el formulario donde se escribe el usuario y la contraseña -->
+                    <form id="formLogin" class="card-body p-4">
+                <label for="inputUser" class="form-label fw-bold">Nombre de usuario</label>
+                <input type="text" id="inputUser" class="form-control mb-3" required >
+                <label for="inputPass" class="form-label fw-bold">Contraseña</label>
+                <input type="password" id="inputPass" class="form-control mb-3" required >
+                        <button type="submit" class="btn morado text-white w-100 fw-bold">Iniciar sesión</button>
+                        <!-- role="alert": el lector de pantalla anuncia el error -->
+                        <div id="errorMsg" role="alert" class="text-danger mt-3 text-center d-none">El usuario o la contraseña no son correctos.</div>
+                        <p class="small text-muted text-center mt-3 mb-0">Administrador: Admin / 123 &nbsp; Cliente: Cliente / 1234</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Primero cargo las funciones que se usan en las demás páginas -->
+    <script src="js/app.js"></script> <!-- Funciones compartidas (siempre va primero) -->
+    <script>
+        // Si ya había iniciado sesión, lo mando directo a su página
+        document.addEventListener('DOMContentLoaded', saltarLoginSiAutenticado);
+        // Cuando presiono el botón, reviso si los datos son correctos
+        document.getElementById('formLogin').addEventListener('submit', iniciarSesion);
+    </script>
+</body>
+</html>
